@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap");
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
+@theme {
+  --color-sc-violet: #30204F;
+  --color-sc-purple: #7652A6;
+  --color-sc-lavender: #C8B6E8;
+
+  --color-sc-cyan: #49AABF;
+  --color-sc-yellow: #F2E30C;
+  --color-sc-red: #A62121;
+
+  --color-sc-black: #0D0D0D;
+  --color-sc-background: #F8F6FC;
+}
+
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+[data-slot="marquee"]:hover .marquee-track {
+  animation-play-state: paused;
+}
